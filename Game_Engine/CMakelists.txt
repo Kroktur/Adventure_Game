@@ -1,0 +1,78 @@
+
+project(Game_Engine)
+
+set(HEADER_DIR ${CMAKE_CURRENT_SOURCE_DIR}/include)
+set(SOURCE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/src)
+
+
+set(HEADERS
+ ${HEADER_DIR}/Cache.h
+ ${HEADER_DIR}/Counter.h
+ ${HEADER_DIR}/Random.h
+ ${HEADER_DIR}/SceneBase.h
+ ${HEADER_DIR}/SceneManager.h
+ ${HEADER_DIR}/Timer.h
+ ${HEADER_DIR}/Camera.h
+ ${HEADER_DIR}/MyMath.h
+ ${HEADER_DIR}/SuperQuatTreeScene.h
+ ${HEADER_DIR}/Collision.h
+ ${HEADER_DIR}/Shape.h
+ ${HEADER_DIR}/QuadTree.h
+ ${HEADER_DIR}/Physics.h
+ ${HEADER_DIR}/Composite.h
+ ${HEADER_DIR}/Entity.h
+ ${HEADER_DIR}/Component.h
+ ${HEADER_DIR}/StateMachine.h
+ ${HEADER_DIR}/State.h
+ ${HEADER_DIR}/Animation.h
+ ${HEADER_DIR}/Draw.h
+ ${HEADER_DIR}/MapReader.h
+ ${HEADER_DIR}/TileMap.h
+ ${HEADER_DIR}/MapObject.h
+ ${HEADER_DIR}/CollisionEntity.h
+)
+set(SOURCES
+${SOURCE_DIR}/Cache.cpp
+${SOURCE_DIR}/Camera.cpp
+${SOURCE_DIR}/Random.cpp
+${SOURCE_DIR}/SceneBase.cpp
+${SOURCE_DIR}/SceneManager.cpp
+${SOURCE_DIR}/Timer.cpp
+${SOURCE_DIR}/MyMath.cpp
+${SOURCE_DIR}/SuperQuatTreeScene.cpp
+${SOURCE_DIR}/Collision.cpp
+${SOURCE_DIR}/Shape.cpp
+${SOURCE_DIR}/Physics.cpp
+${SOURCE_DIR}/Draw.cpp
+${SOURCE_DIR}/QuadTree.cpp
+${SOURCE_DIR}/Entity.cpp
+${SOURCE_DIR}/StateMachine.cpp
+${SOURCE_DIR}/TileMap.cpp
+${SOURCE_DIR}/MapReader.cpp
+${SOURCE_DIR}/MapObject.cpp
+)
+
+
+
+add_library(${PROJECT_NAME}
+${SOURCES}
+${HEADERS}
+)
+target_include_directories(${PROJECT_NAME} PUBLIC ${HEADER_DIR})
+target_link_libraries(${PROJECT_NAME}
+    PUBLIC
+    Game
+)
+find_package(SFML COMPONENTS 
+    System
+    Window
+    Graphics
+    Network
+    Audio
+CONFIG REQUIRED)
+
+find_package(nlohmann_json CONFIG REQUIRED)
+
+target_link_libraries(${PROJECT_NAME} PRIVATE SFML::Network SFML::Graphics SFML::Window SFML::Audio SFML::System nlohmann_json::nlohmann_json)
+
+set_target_properties(${PROJECT_NAME} PROPERTIES FOLDER "Game_Engine")
